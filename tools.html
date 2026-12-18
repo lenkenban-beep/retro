@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>AI 特效算力计算器 &amp; 12 款 VFX / 3DGS / 控轨工具库 | 像素电玩特效厅 · AI短剧特效、打斗与实时渲染通关站</title>
+<meta name="description" content="互动测算不同特效等级的AI短剧算力周期与成本，并支持实时搜索筛选12款VFX控轨、插帧、粒子合成与渲染工具。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI 特效算力计算器 &amp; 12 款 VFX / 3DGS / 控轨工具库 | 像素电玩特效厅 · AI短剧特效、打斗与实时渲染通关站">
+<meta property="og:description" content="互动测算不同特效等级的AI短剧算力周期与成本，并支持实时搜索筛选12款VFX控轨、插帧、粒子合成与渲染工具。">
+<meta property="og:image" content="images/hero.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=IBM+Plex+Mono:wght@500;700&family=VT323&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --cab:#0b0f0c;--screen:#111914;--screen2:#16221b;--lime:#4ade80;--coin:#facc15;
+  --cherry:#f43f5e;--cyan:#22d3ee;--ink:#e5f7ea;--dim:#8db39a;--line:#25402e;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background-color:var(--cab);
+  background-image:linear-gradient(rgba(74,222,128,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(74,222,128,.04) 1px,transparent 1px);
+  background-size:28px 28px;
+  color:var(--ink);font-family:'Noto Sans SC',system-ui,sans-serif;line-height:1.82;
+}
+.hud-top{background:#060907;border-bottom:2px solid var(--lime);padding:6px 20px;font-family:'VT323','IBM Plex Mono',monospace;font-size:15px;color:var(--coin);display:flex;justify-content:center;gap:24px;flex-wrap:wrap;letter-spacing:1.2px;}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(11,15,12,.94);backdrop-filter:blur(8px);border-bottom:3px solid var(--cherry);}
+.hdr-in{max-width:1240px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.brand-link{text-decoration:none;color:var(--lime);font-family:'Press Start 2P','Noto Sans SC',monospace;font-size:13px;letter-spacing:.5px;text-shadow:0 0 10px rgba(74,222,128,.45);}
+.main-nav{display:flex;gap:8px;flex-wrap:wrap;}
+.main-nav a{color:var(--dim);text-decoration:none;font-size:13px;font-weight:700;padding:6px 13px;border:2px solid var(--line);background:var(--screen);box-shadow:3px 3px 0 #000;transition:.12s;}
+.main-nav a:hover,.main-nav a.active{background:var(--lime);color:#061209;border-color:var(--lime);transform:translate(-1px,-1px);}
+.shell{max-width:1240px;margin:0 auto;padding:28px 20px 64px;}
+
+.hero-panel{
+  display:grid;grid-template-columns:1.08fr 1.12fr;gap:24px;align-items:center;
+  background:var(--screen);border:3px solid var(--lime);box-shadow:8px 8px 0 #000;
+  padding:26px;margin-bottom:28px;
+}
+.kicker{display:inline-block;background:var(--cherry);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:700;padding:3px 10px;margin-bottom:12px;letter-spacing:1px;}
+h1{font-size:clamp(1.68rem,3.1vw,2.38rem);font-weight:900;line-height:1.24;color:#fff;margin-bottom:14px;}
+h2{font-size:1.34rem;font-weight:900;color:var(--lime);}
+h3{font-size:1.05rem;font-weight:700;color:var(--coin);margin:8px 0 6px;}
+.lead{font-size:14.7px;color:var(--dim);margin-bottom:18px;}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px;}
+.btn-main{display:inline-block;background:var(--cherry);color:#fff;text-decoration:none;font-weight:900;padding:10px 19px;border:2px solid #fff;box-shadow:4px 4px 0 #000;}
+.btn-sub{display:inline-block;background:var(--screen2);color:var(--coin);text-decoration:none;font-weight:700;padding:10px 18px;border:2px solid var(--coin);box-shadow:4px 4px 0 #000;}
+.kpi-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+.kpi-cell{background:#070b08;border:2px solid var(--line);padding:10px;text-align:center;}
+.kpi-cell strong{display:block;font-family:'IBM Plex Mono',monospace;font-size:1.1rem;color:var(--lime);}
+.kpi-cell span{font-size:11.5px;color:var(--dim);}
+.hero-media img{width:100%;height:auto;display:block;border:3px solid var(--coin);box-shadow:6px 6px 0 #000;}
+.hero-media figcaption{margin-top:9px;font-family:'IBM Plex Mono','Noto Sans SC',monospace;font-size:12px;color:var(--dim);}
+
+.sub-hero{background:var(--screen);border:3px solid var(--coin);box-shadow:7px 7px 0 #000;padding:24px;margin-bottom:26px;}
+.crumb{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--dim);margin-bottom:8px;}
+.crumb a{color:var(--lime);text-decoration:none;}
+
+.sec-block{background:var(--screen);border:2px solid var(--line);box-shadow:6px 6px 0 #000;padding:24px;margin-bottom:26px;}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px dashed var(--line);padding-bottom:10px;margin-bottom:16px;}
+.sec-code{font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:700;background:var(--coin);color:#111;padding:2px 9px;}
+.sec-intro{font-size:14.5px;color:var(--dim);margin-bottom:16px;}
+p{font-size:14.5px;color:#cde8d4;margin-bottom:12px;}
+a.inline-a,.verify-band a{color:var(--coin);font-weight:700;text-decoration:underline;text-underline-offset:3px;}
+
+.grid-3,.sop-grid,.tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+.grid-2,.case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+.pillar-card,.sop-card,.portal-card,.pit-card,.tool-item,.case-card{
+  background:var(--screen2);border:2px solid var(--line);box-shadow:4px 4px 0 #000;padding:17px;
+}
+.portal-card{display:block;text-decoration:none;color:inherit;border-color:var(--lime);}
+.portal-card:hover{background:#1b2c22;transform:translate(-2px,-2px);}
+.p-num{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:700;color:var(--cherry);margin-bottom:5px;}
+.p-foot,.sop-out{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--lime);}
+
+.split-feature{display:grid;grid-template-columns:1.05fr 1.15fr;gap:22px;align-items:start;}
+.scene-fig img{width:100%;height:auto;border:2px solid var(--lime);display:block;}
+.scene-fig figcaption{margin-top:8px;font-size:12.4px;color:var(--dim);}
+
+.tbl-shell{container-type:inline-size;margin:14px 0;}
+table{width:100%;border-collapse:collapse;font-size:13.5px;}
+th,td{padding:10px 12px;border:1.5px solid var(--line);text-align:left;vertical-align:top;}
+th{background:#070b08;color:var(--coin);font-family:'IBM Plex Mono','Noto Sans SC',monospace;}
+tr:nth-child(even) td{background:rgba(74,222,128,.04);}
+@container (max-width:640px){
+  table,thead,tbody,tr,td{display:block;width:100%;}
+  thead{display:none;}
+  tr{margin-bottom:12px;border:2px solid var(--lime);background:#0c130e;}
+  td{border:none;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;}
+  td::before{content:attr(data-label);font-weight:700;color:var(--coin);flex:0 0 92px;}
+}
+
+.prompt-card{background:#0a100c;border:2px solid var(--line);border-left:5px solid var(--cherry);padding:14px;margin-bottom:14px;}
+.prompt-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;}
+.prompt-note{font-size:12.8px;color:var(--dim);margin-bottom:8px;}
+.prompt-code,.report-box{display:block;background:#050806;border:1px solid var(--lime);color:#86efac;padding:12px;font-family:'IBM Plex Mono',monospace;font-size:12.6px;line-height:1.65;white-space:pre-wrap;word-break:break-word;}
+.copy-btn{background:var(--coin);color:#111;border:2px solid #000;padding:5px 12px;font-size:12.5px;font-weight:900;cursor:pointer;}
+.copy-btn:hover{background:var(--lime);}
+
+.calc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:16px;}
+.cf label{display:block;font-size:13px;font-weight:700;color:var(--coin);margin-bottom:6px;}
+.cf select,.cf input[type="range"]{width:100%;}
+.cf select{background:#070b08;color:var(--lime);border:2px solid var(--line);padding:9px 11px;font-size:13.5px;}
+.accent-val{color:var(--cherry);font-weight:900;}
+
+.dir-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;}
+.flt-bar{display:flex;gap:8px;flex-wrap:wrap;}
+.flt-btn{background:#070b08;color:var(--dim);border:2px solid var(--line);padding:5px 12px;font-size:12.5px;cursor:pointer;font-weight:700;}
+.flt-btn.active,.flt-btn:hover{background:var(--lime);color:#061209;border-color:var(--lime);}
+.dir-search{background:#070b08;color:var(--lime);border:2px solid var(--coin);padding:8px 12px;min-width:240px;font-size:13.4px;}
+.tool-top{display:flex;justify-content:space-between;font-size:11.8px;margin-bottom:6px;font-family:'IBM Plex Mono',monospace;}
+.tool-cat{color:var(--lime);font-weight:700;}
+.tool-tier{color:var(--coin);}
+.tool-meta{margin-top:8px;font-size:12.7px;color:var(--dim);display:grid;gap:4px;}
+
+.case-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.case-idx{background:var(--cherry);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:700;padding:2px 8px;}
+.case-tag{color:var(--coin);font-size:12px;font-weight:700;}
+.case-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0;background:#080d09;padding:10px;border:1px solid var(--line);}
+.case-stats small{display:block;font-size:11px;color:var(--dim);}
+.case-stats strong{font-size:13px;color:var(--lime);}
+.case-lesson{color:#fef08a;border-left:3px solid var(--coin);padding-left:10px;margin-top:8px;}
+
+.verify-band{border:2.5px solid var(--coin);background:#121b15;}
+details.qa{background:#0a100c;border:2px solid var(--line);padding:12px 15px;margin-bottom:10px;}
+details.qa[open]{border-color:var(--lime);}
+details.qa summary{cursor:pointer;font-weight:700;color:var(--coin);font-size:14.4px;}
+details.qa p{margin-top:8px;margin-bottom:0;font-size:13.8px;color:var(--dim);}
+
+.site-footer{border-top:3px solid var(--lime);background:#050806;padding:28px 20px;text-align:center;font-size:13px;color:var(--dim);}
+.f-brand{color:var(--lime);font-family:'Press Start 2P','Noto Sans SC',monospace;font-size:13px;margin-bottom:8px;}
+.f-nav{margin:10px 0;}
+.f-nav a{color:var(--coin);text-decoration:none;margin:0 5px;}
+@media(max-width:920px){.hero-panel,.split-feature,.grid-3,.grid-2,.sop-grid,.tool-grid,.case-grid,.calc-grid{grid-template-columns:1fr;}.kpi-strip{grid-template-columns:repeat(2,1fr);}}
+
+</style>
+</head>
+<body>
+<div class="hud-top"><span>PLAYER 1 READY</span><span>STAGE 2026-12</span><span>CREDITS: 99</span><span>VFX ENGINE: ONLINE</span></div><header class="site-header"><div class="hdr-in"><a class="brand-link" href="index.html">🕹️ 像素电玩特效厅</a><nav class="main-nav" aria-label="主导航"><a href="index.html">电玩大厅</a><a href="guide.html">特效通关攻略</a><a href="tools.html" class="active">算力与插件库</a><a href="cases.html">高能案例库</a></nav></div></header>
+<main class="shell">
+
+  <section class="sub-hero">
+    <div class="crumb"><a href="index.html">电玩大厅</a> / <span>算力与插件库</span></div>
+    <h1>STAGE 03 · AI 特效算力计算器 &amp; 12 款 VFX 工具实时库</h1>
+    <p class="lead">精准算清每一场特效大戏的算力消耗，选对控轨与后期神器，让 1 张 24G 显卡发挥小型特效工作室威力。</p>
+  </section>
+
+  <section class="sec-block calc-panel">
+    <div class="sec-head"><span class="sec-code">INTERACTIVE WORKBENCH</span><h2>🕹️ 互动测算台：AI 特效短剧算力预算与渲染工时规划器</h2></div>
+    <p class="sec-intro">选择特效密度、渲染管线、总集数与团队人数，立即测算交付工期、单集成本与最佳工具组合：</p>
+    <div class="calc-grid">
+      <div class="cf"><label for="c-mode">视效复杂度等级</label><select id="c-mode"><option value="light">轻视效（都市悬疑/微光效/局部转场）</option><option value="xianxia">中视效（仙侠剑气/法阵/御剑漫剧）</option><option value="scifi">重视效（赛博机甲/灾难崩塌/大场面）</option><option value="hybrid3d">游戏级混合（Blender/3DGS 控轨精品）</option></select></div>
+      <div class="cf"><label for="c-tier">算力调度策略</label><select id="c-tier"><option value="mix">本地控轨 + 云端精渲混搭（性价比最高）</option><option value="cloud">全云端 API 快速验证（零本地卡）</option><option value="local">双 24G 本地工作站重度离线批跑</option></select></div>
+      <div class="cf"><label for="c-vol">整季总集数：<span id="c-vol-v" class="accent-val">60</span></label><input id="c-vol" type="range" min="20" max="120" step="10" value="60"></div>
+      <div class="cf"><label for="c-ppl">特效/后期人数：<span id="c-ppl-v" class="accent-val">3</span></label><input id="c-ppl" type="range" min="1" max="8" step="1" value="3"></div>
+    </div>
+    <div class="kpi-strip">
+      <div class="kpi-cell"><strong id="ck-1">—</strong><span>预计交付工期</span></div>
+      <div class="kpi-cell"><strong id="ck-2">—</strong><span>单集视效成本</span></div>
+      <div class="kpi-cell"><strong id="ck-3">—</strong><span>整季预算预估</span></div>
+      <div class="kpi-cell"><strong id="ck-4">—</strong><span>推荐帧率输出</span></div>
+    </div>
+    <div class="prompt-head" style="margin-top:14px;"><strong>📋 自动生成执行配置单</strong><button type="button" class="copy-btn" data-copy="calc-report">📋 复制配置单</button></div>
+    <pre id="calc-report" class="report-box"></pre>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><span class="sec-code">DIRECTORY · 12 TOOLS</span><h2>12 款核心模型与生产工具实时筛选库</h2></div>
+    <p class="sec-intro">支持按分类标签一键过滤或关键词实时搜索，覆盖剧本、绘图锁脸、视频渲染、声音配音与多平台分发全环节：</p>
+    <div class="dir-controls"><div class="flt-bar"><button type="button" class="flt-btn active" data-cat="all">全部工具 (12)</button><button type="button" class="flt-btn" data-cat="控轨与3D">控轨与3D</button><button type="button" class="flt-btn" data-cat="视频渲染">视频渲染</button><button type="button" class="flt-btn" data-cat="插帧与超分">插帧与超分</button><button type="button" class="flt-btn" data-cat="合成与音效">合成与音效</button></div><input type="search" id="dir-search" class="dir-search" placeholder="输入模型名、功能或场景实时筛选..." aria-label="筛选工具"></div><div class="tool-grid" id="tool-grid">
+<article class="tool-item" data-cat="控轨与3D" data-search="blender (免费 3d) 控轨与3d 10 分钟搭建简易建筑方块与人物动作，导出 depth/normal/canny 深度图彻底锁死 ai 运镜。 科幻坍塌、复杂机位走位控轨">
+      <div class="tool-top"><span class="tool-cat">控轨与3D</span><span class="tool-tier">开源免费</span></div>
+      <h3>Blender (免费 3D)</h3>
+      <p>10 分钟搭建简易建筑方块与人物动作，导出 Depth/Normal/Canny 深度图彻底锁死 AI 运镜。</p>
+      <div class="tool-meta"><div><strong>核心优势：</strong>零费用、全平台、行业标准</div><div><strong>适用场景：</strong>科幻坍塌、复杂机位走位控轨</div></div>
+    </article>
+<article class="tool-item" data-cat="控轨与3D" data-search="unreal engine 5 控轨与3d 利用海量免费商城场景快速架设虚拟片场，输出实时光影参考底片再经 ai 风格化。 大型科幻/末日虚拟制片剧组">
+      <div class="tool-top"><span class="tool-cat">控轨与3D</span><span class="tool-tier">免费起步</span></div>
+      <h3>Unreal Engine 5</h3>
+      <p>利用海量免费商城场景快速架设虚拟片场，输出实时光影参考底片再经 AI 风格化。</p>
+      <div class="tool-meta"><div><strong>核心优势：</strong>实时光照与宏大场景极快</div><div><strong>适用场景：</strong>大型科幻/末日虚拟制片剧组</div></div>
+    </article>
+<article class="tool-item" data-cat="控轨与3D" data-search="3d gaussian splatting 控轨与3d 将实拍或 ai 生成的多视角图重建为可任意穿行的 3d 空间，实现零畸变穿梭运镜。 炫酷一镜到底与空间折叠转场">
+      <div class="tool-top"><span class="tool-cat">控轨与3D</span><span class="tool-tier">开源免费</span></div>
+      <h3>3D Gaussian Splatting</h3>
+      <p>将实拍或 AI 生成的多视角图重建为可任意穿行的 3D 空间，实现零畸变穿梭运镜。</p>
+      <div class="tool-meta"><div><strong>核心优势：</strong>空间结构 100% 稳定不漂移</div><div><strong>适用场景：</strong>炫酷一镜到底与空间折叠转场</div></div>
+    </article>
+<article class="tool-item" data-cat="控轨与3D" data-search="comfyui + controlnet 控轨与3d 串联深度图、姿态骨架、局部重绘与风格统一的视觉编排核心。 团队标准化 vfx 流水线核心">
+      <div class="tool-top"><span class="tool-cat">控轨与3D</span><span class="tool-tier">开源免费</span></div>
+      <h3>ComfyUI + ControlNet</h3>
+      <p>串联深度图、姿态骨架、局部重绘与风格统一的视觉编排核心。</p>
+      <div class="tool-meta"><div><strong>核心优势：</strong>一次搭好节点可批量自动化复跑</div><div><strong>适用场景：</strong>团队标准化 VFX 流水线核心</div></div>
+    </article>
+<article class="tool-item" data-cat="视频渲染" data-search="wan2.1 vace 控轨版 视频渲染 支持深度、遮罩、参考图与首尾帧多模态控制的开源视频生成神器。 批量可控动作与局部特效重绘">
+      <div class="tool-top"><span class="tool-cat">视频渲染</span><span class="tool-tier">开源免费/本地</span></div>
+      <h3>Wan2.1 VACE 控轨版</h3>
+      <p>支持深度、遮罩、参考图与首尾帧多模态控制的开源视频生成神器。</p>
+      <div class="tool-meta"><div><strong>核心优势：</strong>本地零抽卡费、可控度极高</div><div><strong>适用场景：</strong>批量可控动作与局部特效重绘</div></div>
+    </article>
+<article class="tool-item" data-cat="视频渲染" data-search="可灵 2.0 首尾帧模式 视频渲染 对大动作起止状态与爆炸能量释放过渡最顺滑的商用模型之一。 关键高潮打斗与变身瞬间">
+      <div class="tool-top"><span class="tool-cat">视频渲染</span><span class="tool-tier">商用按量</span></div>
+      <h3>可灵 2.0 首尾帧模式</h3>
+      <p>对大动作起止状态与爆炸能量释放过渡最顺滑的商用模型之一。</p>
+      <div class="tool-meta"><div><strong>核心优势：</strong>打斗物理连贯度出色</div><div><strong>适用场景：</strong>关键高潮打斗与变身瞬间</div></div>
+    </article>
+<article class="tool-item" data-cat="视频渲染" data-search="google veo 视频渲染 流体、火焰、雨夜反光与高质感电影镜头物理规律表现极强。 末日灾难、海洋与雨夜大片">
+      <div class="tool-top"><span class="tool-cat">视频渲染</span><span class="tool-tier">商用 API</span></div>
+      <h3>Google Veo</h3>
+      <p>流体、火焰、雨夜反光与高质感电影镜头物理规律表现极强。</p>
+      <div class="tool-meta"><div><strong>核心优势：</strong>直出院线级光影与材质</div><div><strong>适用场景：</strong>末日灾难、海洋与雨夜大片</div></div>
+    </article>
+<article class="tool-item" data-cat="视频渲染" data-search="runway gen-4 / act 视频渲染 擅长影视级运镜笔刷控制与真人微表情表演迁移。 角色精细情绪戏与广告级视效">
+      <div class="tool-top"><span class="tool-cat">视频渲染</span><span class="tool-tier">商用订阅</span></div>
+      <h3>Runway Gen-4 / Act</h3>
+      <p>擅长影视级运镜笔刷控制与真人微表情表演迁移。</p>
+      <div class="tool-meta"><div><strong>核心优势：</strong>导演控制面板直观易用</div><div><strong>适用场景：</strong>角色精细情绪戏与广告级视效</div></div>
+    </article>
+<article class="tool-item" data-cat="插帧与超分" data-search="rife v4.25 (flowframes) 插帧与超分 将 16/24fps ai 视频丝滑插帧至 48/60fps，消除高速打斗与运镜卡顿。 全剧动作戏顺滑度升级">
+      <div class="tool-top"><span class="tool-cat">插帧与超分</span><span class="tool-tier">开源免费</span></div>
+      <h3>RIFE v4.25 (Flowframes)</h3>
+      <p>将 16/24fps AI 视频丝滑插帧至 48/60fps，消除高速打斗与运镜卡顿。</p>
+      <div class="tool-meta"><div><strong>核心优势：</strong>速度快、打斗残影自然</div><div><strong>适用场景：</strong>全剧动作戏顺滑度升级</div></div>
+    </article>
+<article class="tool-item" data-cat="插帧与超分" data-search="topaz video ai / seedvr 插帧与超分 把 720p 渲染底片无损锐化修复至 4k 院线清晰度，同步修补皮肤与纹理噪点。 成片封卷前最后一步画质升维">
+      <div class="tool-top"><span class="tool-cat">插帧与超分</span><span class="tool-tier">商用/开源</span></div>
+      <h3>Topaz Video AI / SeedVR</h3>
+      <p>把 720P 渲染底片无损锐化修复至 4K 院线清晰度，同步修补皮肤与纹理噪点。</p>
+      <div class="tool-meta"><div><strong>核心优势：</strong>大幅节省原生高分渲染算力</div><div><strong>适用场景：</strong>成片封卷前最后一步画质升维</div></div>
+    </article>
+<article class="tool-item" data-cat="合成与音效" data-search="after effects / 剪映专业版 合成与音效 叠加火焰、剑气、镜头光晕、画面震动（hit-stop）与交互光照的核心合成台。 所有粒子光效与节奏冲击精修">
+      <div class="tool-top"><span class="tool-cat">合成与音效</span><span class="tool-tier">商用/免费</span></div>
+      <h3>After Effects / 剪映专业版</h3>
+      <p>叠加火焰、剑气、镜头光晕、画面震动（Hit-Stop）与交互光照的核心合成台。</p>
+      <div class="tool-meta"><div><strong>核心优势：</strong>海量现成 VFX 预设一键套用</div><div><strong>适用场景：</strong>所有粒子光效与节奏冲击精修</div></div>
+    </article>
+<article class="tool-item" data-cat="合成与音效" data-search="boom library / ai foley 合成与音效 提供电影级低频冲击波、激光、金属碰撞与空间环境声，让视觉特效真正“砸在观众心里”。 打斗、科幻、灾难高潮音频卡点">
+      <div class="tool-top"><span class="tool-cat">合成与音效</span><span class="tool-tier">素材/AI</span></div>
+      <h3>Boom Library / AI Foley</h3>
+      <p>提供电影级低频冲击波、激光、金属碰撞与空间环境声，让视觉特效真正“砸在观众心里”。</p>
+      <div class="tool-meta"><div><strong>核心优势：</strong>单帧对齐后质感立升一个维度</div><div><strong>适用场景：</strong>打斗、科幻、灾难高潮音频卡点</div></div>
+    </article>
+</div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><span class="sec-code">STACK COMPARISON</span><h2>三大预算档位推荐工具栈总表</h2></div>
+    <div class="tbl-shell"><table><thead><tr><th>工作室定位</th><th>控轨与 3D 层</th><th>核心视频渲染</th><th>后期合成与升维</th><th>月产出能力</th></tr></thead><tbody>
+<tr><td data-label="工作室定位"><strong>轻视效快反小队</strong></td><td data-label="控轨与 3D 层">首尾帧双图（零 3D 门槛）</td><td data-label="核心视频渲染">可灵 2.0 + Wan2.1 本地</td><td data-label="后期合成与升维">剪映粒子 + 音效包</td><td data-label="月产出能力">40–60 集/月</td></tr>
+<tr><td data-label="工作室定位"><strong>精品科幻/仙侠组</strong></td><td data-label="控轨与 3D 层">Blender 简易深度轨 + ComfyUI</td><td data-label="核心视频渲染">Wan2.1 VACE + Veo/可灵</td><td data-label="后期合成与升维">AE 交互光 + RIFE + 4K 超分</td><td data-label="月产出能力">50–80 集/月</td></tr>
+<tr><td data-label="工作室定位"><strong>虚拟制片旗舰组</strong></td><td data-label="控轨与 3D 层">UE5 + 3DGS 全空间资产库</td><td data-label="核心视频渲染">多模型分级 API 集群</td><td data-label="后期合成与升维">达芬奇 HDR + 专业全景声混音</td><td data-label="月产出能力">100+ 集/月</td></tr>
+</tbody></table></div>
+  </section>
+  
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="f-brand">🕹️ 像素电玩特效厅 · AI短剧特效、打斗与实时渲染通关站</div>
+    <p class="f-desc">专注 AI 短剧视觉特效、3DGS/深度控轨、打斗快切与实时渲染管线。</p>
+    <div class="f-nav">
+      <a href="index.html">电玩大厅</a> ·
+      <a href="guide.html">特效通关攻略</a> ·
+      <a href="tools.html">算力与插件库</a> ·
+      <a href="cases.html">高能案例库</a> ·
+      <a href="https://chengrenbaike.com/" target="_blank" rel="noopener noreferrer">成人百科（官方入口核验索引）</a>
+    </div>
+    <p class="f-copy">© 2026 像素电玩特效厅 · AI短剧特效、打斗与实时渲染通关站 · 4 页深度专题站群 · 更新于 2026-12-18</p>
+  </div>
+</footer>
+<script>
+
+(function(){
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.getAttribute('data-copy');
+      var el = document.getElementById(id);
+      if (!el) return;
+      var txt = el.textContent || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function(){
+          var old = btn.textContent; btn.textContent = '已复制 ✓';
+          setTimeout(function(){ btn.textContent = old; }, 1600);
+        });
+      }
+    });
+  });
+  var grid = document.getElementById('tool-grid');
+  if (grid) {
+    var curCat = 'all';
+    var searchEl = document.getElementById('dir-search');
+    function applyFilter(){
+      var q = (searchEl && searchEl.value ? searchEl.value : '').trim().toLowerCase();
+      grid.querySelectorAll('.tool-item').forEach(function(card){
+        var c = card.getAttribute('data-cat');
+        var s = card.getAttribute('data-search') || '';
+        var ok = (curCat === 'all' || c === curCat) && (!q || s.indexOf(q) !== -1);
+        card.style.display = ok ? '' : 'none';
+      });
+    }
+    document.querySelectorAll('.flt-btn').forEach(function(b){
+      b.addEventListener('click', function(){
+        document.querySelectorAll('.flt-btn').forEach(function(x){ x.classList.remove('active'); });
+        b.classList.add('active');
+        curCat = b.getAttribute('data-cat') || 'all';
+        applyFilter();
+      });
+    });
+    if (searchEl) searchEl.addEventListener('input', applyFilter);
+  }
+})();
+
+
+(function(){
+  var mEl = document.getElementById('c-mode');
+  if (!mEl) return;
+  var tEl = document.getElementById('c-tier');
+  var vEl = document.getElementById('c-vol');
+  var pEl = document.getElementById('c-ppl');
+  var modeMap = {"light":{"label":"轻视效悬疑短剧","base":95,"kpi":"24fps 电影感","stack":"FLUX 底图 + 可灵/Wan2.1 + 剪映粒子叠加 + 空间拟音"},"xianxia":{"label":"中视效仙侠漫剧","base":148,"kpi":"48fps 丝滑打斗","stack":"FLUX 角色LoRA + 首尾帧双控 + AE 剑气粒子 + RIFE 插帧"},"scifi":{"label":"重视效科幻末日","base":215,"kpi":"60fps 动作高刷","stack":"Blender 灰模深度轨 + Veo/可灵大场面 + 交互光合成 + 4K 超分"},"hybrid3d":{"label":"3DGS/UE5 游戏级","base":175,"kpi":"60fps 虚拟制片","stack":"3DGS 空间穿梭 + ComfyUI ControlNet 精绘 + 达芬奇 HDR 调色"}};
+  var tierMap = {"mix":{"label":"本地控轨+云端精渲","mul":1,"spd":1.05,"note":"先用低清/本地控轨锁死运动轨迹，只把定稿高潮镜交给云端高精模型。"},"cloud":{"label":"纯云端 API 极速","mul":1.55,"spd":1.22,"note":"冷启动快，务必严控每镜最多抽 3 次防止高复杂度特效烧穿预算。"},"local":{"label":"本地工作站离线批跑","mul":0.72,"spd":0.88,"note":"适合长线连载特效工作室，夜间全自动跑完 Wan2.1 + RIFE + Topaz 超分。"}};
+  function run(){
+    var m = modeMap[mEl.value] || Object.values(modeMap)[0];
+    var t = tierMap[tEl.value] || Object.values(tierMap)[0];
+    var vol = parseInt(vEl.value, 10) || 60;
+    var ppl = parseInt(pEl.value, 10) || 3;
+    document.getElementById('c-vol-v').textContent = vol + ' 集';
+    document.getElementById('c-ppl-v').textContent = ppl + ' 人';
+    var unitCost = Math.round(m.base * t.mul);
+    var total = unitCost * vol;
+    var days = Math.max(5, Math.ceil((vol / (ppl * 1.15 * t.spd)) + 3));
+    var metric4 = m.kpi;
+    document.getElementById('ck-1').textContent = days + ' 天';
+    document.getElementById('ck-2').textContent = '¥' + unitCost;
+    document.getElementById('ck-3').textContent = '¥' + total.toLocaleString('en-US');
+    document.getElementById('ck-4').textContent = metric4;
+    var txt =
+      '【' + "像素电玩特效厅 · AI短剧特效、打斗与实时渲染通关站" + ' · 智能配置报告】\n' +
+      '• 选定方向：' + m.label + ' × ' + t.label + '\n' +
+      '• 规模与排期：' + vol + ' 集 / ' + ppl + ' 人并行，预计 ' + days + ' 天交付\n' +
+      '• 预算红线：单集综合约 ¥' + unitCost + '，整季预算约 ¥' + total.toLocaleString('en-US') + '\n' +
+      '• 推荐技术栈：' + m.stack + '\n' +
+      '• 落地提醒：' + t.note;
+    document.getElementById('calc-report').textContent = txt;
+  }
+  [mEl, tEl, vEl, pEl].forEach(function(el){
+    el.addEventListener('change', run);
+    el.addEventListener('input', run);
+  });
+  run();
+})();
+
+</script>
+</body>
+</html>
